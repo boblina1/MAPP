@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MAPP Application Components</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="screen-frame screen-intro">
+    <h1 class="logo-text">MAPP</h1>
+    <div class="animation-container">
+      <div class="map-visualization">
+        <img src="assets/central-pin.svg" class="central-pin" alt="MAPP Icon" />
+        <div class="network-node node-1 checked"><img src="assets/icon-check.svg" /></div>
+        <div class="network-node node-2 checked"><img src="assets/icon-check.svg" /></div>
+        <div class="network-node node-3 checked"><img src="assets/icon-check.svg" /></div>
+        <div class="network-node node-4"></div>
+        <div class="network-node node-5"></div>
+        <div class="network-node node-6"></div>
+        <div class="network-node node-7"></div>
+        </div>
+    </div>
+  </div>
+
+  <div class="screen-frame screen-explore">
+    <div class="search-container">
+      <img src="assets/magnifying-glass.svg" class="icon-search" alt="Search" />
+      <input type="text" class="search-input" placeholder="Type in your interest" />
+    </div>
+    <div class="recommended-header">
+      <img src="assets/icon-star.svg" class="header-star" alt="Star" />
+      <h2 class="section-title">Recommended Folders</h2>
+    </div>
+    <div class="folders-container">
+      <div class="folder-chip checked">
+        <img src="assets/icon-check-square.svg" class="chip-status" />
+        <span>Animals</span>
+      </div>
+      <div class="folder-chip unchecked">
+        <img src="assets/icon-x-square.svg" class="chip-status" />
+        <span>Crafts</span>
+      </div>
+      <div class="folder-chip unchecked">
+        <img src="assets/icon-x-square.svg" class="chip-status" />
+        <span>Urbex</span>
+      </div>
+      <div class="folder-chip unchecked">
+        <img src="assets/icon-x-square.svg" class="chip-status" />
+        <span>Dance</span>
+      </div>
+      <div class="folder-chip"><span>All</span></div>
+    </div>
+    <div class="map-visualization-explore">
+      <img src="assets/map-paths-trees.svg" class="map-bg" />
+      <img src="assets/icon-red-arrow.svg" class="red-nav-pointer" /> </div>
+    <nav class="bottom-nav">
+      <button class="nav-item"><img src="assets/icon-chat.svg" alt="Chat" /></button>
+      <button class="nav-item nav-item-pin active"><img src="assets/icon-location-pin.svg" alt="Location Pin" /></button>
+      <button class="nav-item nav-item-profile"><img src="assets/icon-bookmark.svg" alt="Profile" /></button>
+    </nav>
+  </div>
+
+  <div class="screen-frame screen-group-list">
+    <div class="header-action">
+      <div class="search-container">
+        <img src="assets/magnifying-glass.svg" class="icon-search" alt="Search" />
+        <input type="text" class="search-input" placeholder="Search" />
+      </div>
+      <button class="btn-create-plus">+</button> </div>
+    <h2 class="section-title">Your Groups Private UCSD</h2>
+    <div class="group-list">
+      <div class="list-item">
+        <span>Animal events</span>
+        <div class="list-item-icons">
+          <img src="assets/icon-folder.svg" />
+          <img src="assets/icon-info.svg" />
+          <img src="assets/icon-camera.svg" />
+        </div>
+      </div>
+      <div class="list-item">
+        <span>Urbex</span>
+        <div class="list-item-icons">
+          <img src="assets/icon-folder.svg" />
+          <img src="assets/icon-info.svg" />
+          <img src="assets/icon-camera.svg" />
+        </div>
+      </div>
+      <div class="list-item">
+        <span>Dance</span>
+        <div class="list-item-icons">
+          <img src="assets/icon-folder.svg" />
+          <img src="assets/icon-info.svg" />
+          <img src="assets/icon-camera.svg" />
+        </div>
+      </div>
+    </div>
+    <div class="create-hint-section">
+      <p class="create-group-hint">create a group?</p> <img src="assets/arrow-hint.svg" class="hint-arrow" />
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item"><img src="assets/icon-chat.svg" alt="Chat" /></button>
+      <button class="nav-item nav-item-pin"><img src="assets/icon-location-pin.svg" alt="Location Pin" /></button>
+      <button class="nav-item nav-item-profile active"><img src="assets/icon-bookmark.svg" alt="Profile" /></button>
+    </nav>
+  </div>
+
+  <div class="screen-frame screen-group-map">
+    <div class="floating-controls">
+      <button class="btn-plus-circle">+</button> <div class="search-container">
+        <img src="assets/magnifying-glass.svg" class="icon-search" alt="Search" />
+        <input type="text" class="search-input" placeholder="Search for a place" />
+      </div>
+    </div>
+    <div class="map-full-container">
+      <img src="assets/map-san-diego.svg" class="map-bg" />
+      <span class="label-city">San Diego</span>
+      <div class="map-marker node-dot red" style="top: 30%; left: 60%;"></div>
+      <div class="map-marker node-dot red" style="top: 40%; left: 20%;"></div>
+      <div class="map-marker node-dot" style="top: 50%; left: 40%;"></div>
+      <div class="map-marker node-dot" style="top: 25%; left: 25%;"></div>
+      <div class="map-marker node-dot" style="top: 70%; left: 65%;"></div>
+      <div class="map-marker node-dot" style="top: 80%; left: 30%;"></div>
+      <div class="map-marker node-dot" style="top: 15%; left: 80%;"></div>
+      <div class="map-marker node-dot" style="top: 60%; left: 10%;"></div>
+      <img src="assets/icon-location-pin.svg" class="map-pin-primary" style="top: 60%; left: 50%;" />
+    </div>
+    <div class="map-footer-context">
+      <h3 class="footer-context-title">Animals</h3>
+    </div>
+    <nav class="bottom-nav">
+      <button class="nav-item"><img src="assets/icon-chat.svg" alt="Chat" /></button>
+      <button class="nav-item nav-item-pin active"><img src="assets/icon-location-pin.svg" alt="Location Pin" /></button>
+      <button class="nav-item nav-item-bookmark"><img src="assets/icon-bookmark.svg" alt="Bookmark" /></button>
+    </nav>
+  </div>
+
+  <div class="screen-frame screen-location-detail">
+    <button class="btn-plus-circle">+</button>
+    <div class="detail-card-overlay">
+      <div class="detail-card">
+        <h2 class="location-title">Bunny Cafe</h2>
+        <p class="location-rating">4.7 stars</p>
+        <p class="location-distance">2 miles away</p>
+        <div class="sketches-container">
+          <img src="assets/sketch-bunny-1.svg" class="sketch-bunny" />
+          <img src="assets/sketch-bunny-2.svg" class="sketch-bunny" />
+        </div>
+        <div class="card-action-icons-row">
+          <button class="icon-btn-check"><img src="assets/icon-check-circle.svg" /></button>
+          <button class="icon-btn-x"><img src="assets/icon-x-circle.svg" /></button>
+        </div>
+      </div>
+    </div>
+    <div class="confirmation-action-buttons">
+      <button class="btn-large-check">✓</button> <button class="btn-large-x">✕</button> </div>
+    <nav class="bottom-nav">
+      <button class="nav-item"><img src="assets/icon-chat.svg" alt="Chat" /></button>
+      <button class="nav-item nav-item-pin active"><img src="assets/icon-location-pin.svg" alt="Location Pin" /></button>
+      <button class="nav-item nav-item-profile"><img src="assets/icon-bookmark.svg" alt="Profile" /></button>
+    </nav>
+  </div>
+
+  <div class="screen-frame screen-placeholder">
+    <h1 class="logo-text">MAPP</h1> </div>
+
+</body>
+</html>

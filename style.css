@@ -1,0 +1,397 @@
+/* GLOBAL CSS VARIABLES & BASE STYLES */
+:root {
+    /* Color Palette - Clean & Precise */
+    --color-bg: #FFFFFF; /* White */
+    --color-text-primary: #000000; /* Black */
+    --color-accent-red: #D32F2F; /* Red for key map markers/pointers */
+    
+    /* Styling Specifics */
+    --border-style: 2px solid #000000; /* Clean, precise lines */
+    --border-radius-screen: 32px; /* For mobile frame */
+    --border-radius-element: 12px; /* For chips, search bars, etc. */
+    
+    /* Typography */
+    --font-family-primary: 'Inter', sans-serif; /* Clean, minimalist font */
+  }
+  
+  /* Base resets and application-wide styles */
+  body {
+    font-family: var(--font-family-primary);
+    color: var(--color-text-primary);
+    background-color: var(--color-bg);
+    line-height: 1.5;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Styling for screens and components must strictly use clean, precise black lines. */
+  
+  /* SHARED COMPONENTS */
+  
+  /* C1. MOBILE SCREEN FRAME */
+  .screen-frame {
+    width: 375px; /* Fixed mobile width */
+    height: 812px; /* Fixed mobile height */
+    border: var(--border-style); /* Clean, precise black border */
+    border-radius: var(--border-radius-screen);
+    padding: 24px;
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* C2. TOP HEADER - LOGO */
+  .logo-text {
+    font-size: 32px; /* Large, bold logo text */
+    font-weight: 700;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  
+  /* C3. SEARCH BAR */
+  .search-container {
+    display: flex;
+    align-items: center;
+    border: var(--border-style);
+    border-radius: 20px; /* Semi-rounded as in */
+    padding: 8px 16px;
+    margin-bottom: 20px;
+    background-color: var(--color-bg);
+  }
+  
+  .icon-search {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px;
+  }
+  
+  .search-input {
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 100%;
+  }
+  
+  /* C4. BOTTOM NAVIGATION BAR */
+  .bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 16px;
+    border-top: var(--border-style); /* Precise black border on top */
+    background-color: var(--color-bg);
+    box-sizing: border-box;
+    z-index: 10;
+  }
+  
+  .nav-item {
+    background: none;
+    border: none;
+    padding: 8px;
+    cursor: pointer;
+  }
+  
+  .nav-item img {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .nav-item.active {
+    border-bottom: 4px solid black;
+  }
+  
+  /* SCREEN-SPECIFIC COMPONENTS */
+  
+  /* S1. INTRO ANIMATION SCREEN */
+  .screen-intro .animation-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  
+  .screen-intro .map-visualization {
+    position: relative;
+    width: 300px;
+    height: 300px;
+  }
+  
+  .screen-intro .central-pin {
+    width: 100px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .screen-intro .network-node {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--color-bg);
+    border: 2px solid var(--color-text-primary);
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+  
+  .screen-intro .network-node.checked {
+    background-color: var(--color-text-primary);
+  }
+  
+  .screen-intro .network-node.checked img {
+    width: 10px;
+  }
+  /* Node Positioning based on digitized layout */
+  .screen-intro .node-1 { top: 10%; left: 10%; }
+  .screen-intro .node-2 { top: 20%; right: 10%; }
+  .screen-intro .node-3 { top: 40%; left: 30%; }
+  .screen-intro .node-4 { top: 60%; right: 30%; }
+  .screen-intro .node-5 { bottom: 10%; left: 10%; }
+  .screen-intro .node-6 { bottom: 10%; right: 10%; }
+  .screen-intro .node-7 { bottom: 20%; left: 50%; }
+  
+  /* S2. EXPLORE FOLDERS SCREEN */
+  .screen-explore .recommended-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  
+  .screen-explore .header-star {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+  }
+  
+  .screen-explore .folders-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  
+  .screen-explore .folder-chip {
+    display: flex;
+    align-items: center;
+    border: var(--border-style);
+    border-radius: var(--border-radius-element);
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  
+  .screen-explore .chip-status {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+  }
+  
+  .screen-explore .map-visualization-explore {
+    border: var(--border-style);
+    border-radius: var(--border-radius-element);
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+    background-color: var(--color-bg);
+  }
+  
+  .screen-explore .map-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .screen-explore .red-nav-pointer {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 24px;
+    color: var(--color-accent-red); /* Must use specific red */
+  }
+  
+  /* S3. PRIVATE GROUPS LIST SCREEN */
+  .screen-group-list .header-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .screen-group-list .header-action .search-container {
+    flex-grow: 1;
+    margin-right: 12px;
+  }
+  
+  .screen-group-list .btn-create-plus {
+    width: 40px;
+    height: 40px;
+    border: var(--border-style);
+    border-radius: 50%;
+    font-size: 24px;
+    background: none;
+    cursor: pointer;
+  }
+  
+  .screen-group-list .group-list {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .screen-group-list .list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: var(--border-style);
+    padding: 16px 8px;
+  }
+  
+  .screen-group-list .list-item-icons img {
+    width: 18px;
+    margin-left: 8px;
+  }
+  
+  .screen-group-list .create-hint-section {
+    position: absolute;
+    bottom: 80px; /* Positioned above the nav */
+    right: 24px;
+    text-align: right;
+  }
+  
+  .screen-group-list .create-group-hint {
+    font-size: 12px;
+    margin: 0;
+  }
+  
+  /* S4. GROUP DETAIL MAP (SAN DIEGO) */
+  .screen-group-map .map-full-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  
+  .screen-group-map .map-bg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .screen-group-map .floating-controls {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+  }
+  
+  .screen-group-map .btn-plus-circle {
+    width: 48px;
+    height: 48px;
+    border: var(--border-style);
+    border-radius: 50%;
+    font-size: 28px;
+    background: var(--color-bg);
+    margin-right: 12px;
+    cursor: pointer;
+  }
+  
+  .screen-group-map .label-city {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+  }
+  
+  .screen-group-map .map-marker {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid black;
+    background-color: white;
+    box-sizing: border-box;
+  }
+  
+  .screen-group-map .map-marker.red {
+    background-color: var(--color-accent-red); /* Must use accent red */
+  }
+  
+  .screen-group-map .map-pin-primary {
+    position: absolute;
+    width: 24px;
+  }
+  
+  .screen-group-map .map-footer-context {
+    position: absolute;
+    bottom: 80px; /* Above shared nav */
+    left: 24px;
+  }
+  
+  /* S5. LOCATION DETAIL CARD SCREEN */
+  .screen-location-detail .detail-card-overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+  
+  .screen-location-detail .detail-card {
+    width: 300px;
+    border: var(--border-style);
+    border-radius: var(--border-radius-element);
+    background: var(--color-bg);
+    padding: 16px;
+    text-align: center;
+  }
+  
+  .screen-location-detail .sketches-container {
+    display: flex;
+    justify-content: space-around;
+    margin: 16px 0;
+  }
+  
+  .screen-location-detail .card-action-icons-row {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  
+  .screen-location-detail .card-action-icons-row img {
+    width: 24px;
+  }
+  
+  .screen-location-detail .confirmation-action-buttons {
+    position: absolute;
+    bottom: 100px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+  }
+  
+  .screen-location-detail .btn-large-check,
+  .screen-location-detail .btn-large-x {
+    font-size: 40px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  
+  /* S6. EMPTY WORKSPACE SCREEN */
+  .screen-placeholder {
+    justify-content: center;
+    align-items: center;
+  }
